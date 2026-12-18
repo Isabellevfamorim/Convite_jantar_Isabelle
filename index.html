@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Jantar de Isabelle Amorim</title>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<meta name="claude:search" content="Convite digital de formatura em Biomedicina, em verde e dourado. Abre num envelope e mostra contagem regressiva, local, calendário e confirmação de presença pelo WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Cormorant+Garamond:wght@500&family=Lora:wght@400;500;600&display=swap">
+<style>
+/* coluna única de celular; visual fixo verde, creme e dourado */
+:root{--verde:#12432b;--verde2:#0a2d1c;--ouro:#b38f4a;--ouro2:#d9bd7a;--creme:#faf7ef;--texto:#2c332e;--foto:#c9ccd9;color-scheme:only light}
+body{background:var(--verde2);color:var(--texto);font-family:Lora,Georgia,serif;line-height:1.6;text-align:center}
+main{max-width:430px;margin:0 auto;background:var(--creme);overflow:hidden;border-inline:4px solid var(--verde)}
+section{padding:36px 24px}
+h1,h2,.cursiva{font-family:'Dancing Script',cursive;font-weight:600;margin:0;line-height:1.25}
+h1{font-size:2.5rem;color:var(--verde)}
+h2{font-size:2.2rem;color:var(--ouro)}
+.mono{font:500 5.6rem/1.15 'Cormorant Garamond',Georgia,serif;color:var(--ouro)}
+.mono i{font-style:normal;position:relative}
+.mono i+i{margin-left:-.12em;top:.16em}
+.ouro{color:#8a6c30}
+.curso{letter-spacing:.35em;font-size:.85rem;color:var(--verde)}
+.btn{display:inline-block;background:var(--verde);color:#fff;border:0;border-radius:40px;padding:12px 22px;font:600 .78rem Lora,serif;letter-spacing:.06em;text-decoration:none;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
+#capa{position:fixed;inset:0;z-index:20;border:0;width:100%;padding:0;cursor:pointer;background:var(--verde2);display:flex;justify-content:center;transition:opacity .8s}
+.palco{display:block;position:relative;width:min(100%,56vh);height:100%;overflow:hidden;container-type:size;perspective:1100px}
+.cena{display:block;position:absolute;left:50%;top:50%;width:max(100cqw,46.39cqh);aspect-ratio:900/1940;transform:translate(-50%,-50%);transform-style:preserve-3d}
+.cena>*{position:absolute;display:block}
+.fundo,.luz,.aba{inset:0}
+.fundo{background:radial-gradient(circle at 50% 52%,#fffdf2 0,#ffe29a 9%,#b38f4a 22%,#3a2c10 42%,#06180f 70%)}
+.luz{background:repeating-conic-gradient(from 0deg at 50% 52%,#ffeeb8aa 0 4deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(circle at 50% 52%,#000 0,transparent 48%);mask:radial-gradient(circle at 50% 52%,#000 0,transparent 48%);opacity:0;transform-origin:50% 52%}
+.carta{left:25%;top:40%;width:50%;height:26%;background:var(--creme);border:2px solid var(--ouro);outline:1px solid var(--ouro2);outline-offset:-8px;border-radius:6px;box-shadow:0 0 50px #ffe29a;opacity:0;font:500 13cqw/1 'Cormorant Garamond',Georgia,serif;color:var(--ouro);display:flex;align-items:center;justify-content:center;z-index:1}
+.aba{background:url("capa_fundo.jpg") center/100% 100%;backface-visibility:hidden}
+.a-esq{clip-path:polygon(0 0,50% 57.3%,0 100%);transform-origin:left center}
+.a-dir{clip-path:polygon(100% 0,100% 100%,50% 57.3%);transform-origin:right center}
+.a-base{clip-path:polygon(0 100%,50% 57.2%,100% 100%);transform-origin:bottom center}
+.a-topo{clip-path:polygon(0 0,100% 0,100% 12.9%,50% 57.5%,0 12.9%);transform-origin:top center}
+.borla{left:27.78%;top:47.94%;width:44.44%;z-index:3}
+#faiscas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#capa.abrir{cursor:default}
+.a-esq,.a-dir,.a-base{background-image:url("capa_abas.jpg")}
+.abrir .borla{animation:solta .7s ease-in forwards}
+.abrir .a-topo{animation:topo 1.3s .35s cubic-bezier(.5,0,.3,1) forwards}
+.abrir .a-esq{animation:esq 1.2s .7s cubic-bezier(.5,0,.3,1) forwards}
+.abrir .a-dir{animation:dir 1.2s .7s cubic-bezier(.5,0,.3,1) forwards}
+.abrir .a-base{animation:base 1.2s .8s cubic-bezier(.5,0,.3,1) forwards}
+.abrir .luz{animation:luz 2.6s .4s ease-out forwards}
+.abrir .carta{animation:carta 2.2s 1s cubic-bezier(.6,0,.35,1) forwards}
+#capa.entrar{opacity:0;pointer-events:none}
+@keyframes solta{30%{transform:translateY(-3%) rotate(-5deg)}100%{transform:translateY(70%) rotate(14deg);opacity:0}}
+@keyframes topo{to{transform:rotateX(125deg);opacity:0}}
+@keyframes esq{to{transform:rotateY(-110deg);opacity:0}}
+@keyframes dir{to{transform:rotateY(110deg);opacity:0}}
+@keyframes base{to{transform:rotateX(-110deg);opacity:0}}
+@keyframes luz{25%{opacity:1}100%{opacity:.8;transform:rotate(40deg) scale(2)}}
+@keyframes carta{0%{opacity:0;transform:translateY(12%) scale(.7)}35%{opacity:1;transform:translateY(-12%) scale(1)}55%{opacity:1;transform:translateY(-12%) scale(1.05)}100%{opacity:1;transform:translateY(-6%) scale(9);color:transparent}}
+.foto{aspect-ratio:3/4;background:var(--foto) center top/cover;display:flex;align-items:center;justify-content:center;color:#4a5068;font-size:.85rem;clip-path:polygon(0 5%,9% 2%,18% 4%,29% 0,40% 3%,52% 1%,63% 4%,76% 0,88% 3%,100% 1%,100% 96%,91% 99%,80% 97%,68% 100%,55% 96%,43% 99%,30% 97%,18% 100%,8% 96%,0 98%)}
+.cont{display:flex;justify-content:center;gap:14px;font-variant-numeric:tabular-nums}
+.cont b{display:block;font-size:2rem;font-weight:500;color:var(--ouro)}
+.cont small{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em}
+.data{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px 0}
+.data b{font-size:2.8rem;font-weight:400;color:var(--verde);border-right:1px solid var(--ouro);padding-right:14px;line-height:1.1}
+.data span{text-align:left}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 0;margin-top:14px;color:var(--ouro)}
+.cal i{font-style:normal;font-size:.65rem}
+.cal span{width:34px;height:34px;line-height:34px;margin:auto;border-radius:50%}
+.cal .dia{background:var(--verde);color:#fff}
+#som{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:10}
+.num{user-select:all}
+@media (prefers-reduced-motion:reduce){#capa *{animation:none!important}#capa{transition:none}}
+</style>
+
+<button id="capa" aria-label="IA. Clique para abrir o convite"><span class="palco"><span class="cena" aria-hidden="true">
+<span class="fundo"></span><span class="luz"></span><span class="carta">IA</span>
+<span class="aba a-esq"></span><span class="aba a-dir"></span><span class="aba a-base"></span><span class="aba a-topo"></span>
+<img class="borla" src="borla.png" alt="">
+</span><canvas id="faiscas" aria-hidden="true"></canvas></span></button>
+
+<main>
+<section>
+ <div class="mono" role="img" aria-label="IA"><i>I</i><i>A</i></div>
+ <p class="ouro">“Em todas as circunstâncias, dai graças, porque esta é a vosso respeito a vontade de Deus em Cristo Jesus.”<br>1 Tessalonicenses 5:18</p>
+ <h1>Isabelle Amorim</h1>
+ <div class="curso">— BIOMEDICINA —</div>
+</section>
+<div class="foto" id="foto1" role="img" aria-label="Isabelle erguendo o capelo">Foto principal</div>
+
+<section>
+ <h2>Save the date</h2>
+ <div class="cont" id="cont" aria-label="Contagem regressiva">
+  <div><b id="d">00</b><small>dias</small></div><div><b id="h">00</b><small>horas</small></div><div><b id="m">00</b><small>min</small></div><div><b id="s">00</b><small>seg</small></div>
+ </div>
+</section>
+
+<section>
+ <h2>Comemoração</h2>
+ <p class="ouro">Jantar de Formatura</p>
+ <div class="data"><b>22</b><span>Janeiro de 2027<br>Sexta, às 18h00</span></div>
+ <p><strong>Janga Recepções</strong><br>R. Glória do Goitá, 847<br>Janga, Paulista – PE</p>
+ <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Janga+Recep%C3%A7%C3%B5es%2C+R.+Gl%C3%B3ria+do+Goit%C3%A1%2C+847%2C+Janga%2C+Paulista+-+PE" target="_blank" rel="noopener">VER LOCALIZAÇÃO</a>
+</section>
+
+<section>
+ <h2>Janeiro de 2027</h2>
+ <div class="cal" id="cal"><i>Dom</i><i>Seg</i><i>Ter</i><i>Qua</i><i>Qui</i><i>Sex</i><i>Sáb</i></div>
+</section>
+<div class="foto" id="foto2" role="img" aria-label="Isabelle de jaleco de biomedicina, braços cruzados">Segunda foto</div>
+
+<section>
+ <h2>Agradecimento</h2>
+ <p>Chegar até aqui é a realização de um sonho construído com dedicação, desafios e, acima de tudo, muita fé. Uma caminhada de aprendizados que me ensinou a perseverar e a confiar nos planos de Deus, pois a Sua vontade é boa, perfeita e agradável.</p>
+ <p>A Deus, toda honra, glória e gratidão, por guiar meus passos, sustentar-me nos momentos difíceis e renovar minhas forças ao longo dessa jornada. Sob o manto de Nossa Senhora, minha Mãe do Céu, encontrei conforto e proteção. A Ela, minha devoção e gratidão por sua constante intercessão e por sempre me conduzir ao seu Filho.</p>
+ <p>Agradeço à minha família, especialmente à minha mãe e à minha tia, meu amor e reconhecimento por serem meu alicerce. Obrigada por todo cuidado, incentivo, pelas orações e por nunca deixarem de acreditar em mim, nem permitirem que eu desistisse dos meus sonhos e daquilo em que acredito. Esta conquista também é de vocês!</p>
+ <p>Aos meus amigos e a todos que fizeram parte dessa caminhada, meu carinho e agradecimento por cada palavra de incentivo e gesto de apoio que tornou essa trajetória mais leve e especial.</p>
+ <p>Por tudo isso, quero celebrar essa conquista ao lado de pessoas tão importantes, que fizeram parte da minha história e contribuíram para que esse sonho se tornasse realidade. Sua presença tornará esse momento ainda mais especial!</p>
+ <p>Com carinho,</p>
+ <h1>Isabelle Amorim</h1>
+</section>
+<div class="foto" id="foto3" role="img" aria-label="Isabelle de perfil com o capelo">Terceira foto</div>
+
+<section>
+ <h2>Confirmar presença</h2>
+ <p>Confirme pelo WhatsApp.</p>
+ <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5581983213898?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20jantar%20de%20formatura%20da%20Isabelle%20no%20dia%2022%2F01.%20Meu%20nome%3A%20">CONFIRMAR PRESENÇA</a>
+ <p><span class="num">(81) 98321-3898</span></p>
+</section>
+</main>
+<button class="btn" id="som" aria-live="polite">♪ Música</button>
+<audio id="audio" loop preload="none"></audio>
+
+<script>
+// PARA TROCAR DEPOIS: coloque os nomes dos arquivos aqui
+const FOTOS = ["foto1.jpg", "foto2.jpg", "foto3.jpg"];
+const MUSICA = "";
+
+FOTOS.forEach((f,i)=>{ if(f){const el=document.getElementById("foto"+(i+1)); el.style.backgroundImage=`url("${f}")`; el.textContent="";} });
+const audio=document.getElementById("audio"), som=document.getElementById("som");
+if(MUSICA) audio.src=MUSICA;
+const tocar=()=>audio.play().then(()=>som.textContent="❚❚ Pausar").catch(()=>{});
+som.onclick=()=>{ if(!MUSICA){som.textContent="Música em breve";return;} if(audio.paused) tocar(); else {audio.pause();som.textContent="♪ Música";} };
+const capa=document.getElementById("capa");
+capa.onclick=()=>{
+  if(capa.classList.contains("abrir")) return;
+  if(MUSICA) tocar();
+  const calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  capa.classList.add("abrir");
+  if(!calmo) faiscas();
+  setTimeout(()=>capa.classList.add("entrar"),calmo?0:2900);
+  setTimeout(()=>capa.hidden=true,calmo?50:3750);
+};
+// brilhos que vêm na direção de quem abre, dando a sensação de entrar
+function faiscas(){
+  const c=document.getElementById("faiscas"), x=c.getContext("2d"), w=c.clientWidth, h=c.clientHeight, r=Math.min(devicePixelRatio||1,2);
+  c.width=w*r; c.height=h*r; x.scale(r,r);
+  const p=Array.from({length:110},()=>({a:Math.random()*6.283,d:Math.random()*.35+.03,t:Math.random()*1800+450,s:Math.random()*2+.8}));
+  const ini=performance.now();
+  (function quadro(agora){
+    const t=Math.max(0,agora-ini); x.clearRect(0,0,w,h);
+    for(const f of p){
+      const k=(t-f.t)/1000; if(k<0||k>1) continue;
+      const d=(f.d*k+k*k*k*.9)*h, px=w/2+Math.cos(f.a)*d, py=h*.52+Math.sin(f.a)*d;
+      x.globalAlpha=Math.sin(k*Math.PI); x.fillStyle="#fff1bd"; x.shadowColor="#ffd56b"; x.shadowBlur=10;
+      x.beginPath(); x.arc(px,py,f.s*(1+k*2),0,6.283); x.fill();
+    }
+    if(t<3300) requestAnimationFrame(quadro);
+  })(ini);
+}
+
+const alvo=new Date("2027-01-22T18:00:00-03:00");
+function tick(){
+  let t=Math.max(0,Math.floor((alvo-Date.now())/1000));
+  const v={d:Math.floor(t/86400),h:Math.floor(t/3600)%24,m:Math.floor(t/60)%60,s:t%60};
+  for(const k in v) document.getElementById(k).textContent=String(v[k]).padStart(2,"0");
+}
+tick(); setInterval(tick,1000);
+
+const cal=document.getElementById("cal");
+for(let i=0;i<new Date(2027,0,1).getDay();i++) cal.append(document.createElement("span"));
+for(let d=1;d<=31;d++){const s=document.createElement("span");s.textContent=d;if(d===22)s.className="dia";cal.append(s);}
+</script>
