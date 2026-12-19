@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<title>Lista de presentes de Isabelle Amorim</title>
+<meta name="claude:search" content="Lista de presentes do jantar de formatura de Isabelle Amorim, em verde e dourado. Cada item tem um botão que abre o WhatsApp para combinar o presente.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap">
+<style>
+:root{--verde:#12432b;--verde2:#0a2d1c;--ouro:#b38f4a;--ouro2:#d9bd7a;--creme:#faf7ef;--texto:#2c332e;color-scheme:only light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--verde2);color:var(--texto);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.12rem;font-weight:500;line-height:1.55;text-align:center}
+main{max-width:430px;margin:0 auto;min-height:100vh;background:var(--creme);border-inline:4px solid var(--verde);padding:40px 24px 48px}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;margin:0;line-height:1.25}
+h1{font-size:3rem;color:var(--ouro)}
+.curso{letter-spacing:.35em;font-size:.8rem;color:var(--verde);margin-top:4px}
+.ouro{color:#8a6c30}
+.fio{width:64px;height:1px;background:var(--ouro);margin:22px auto}
+.lista{display:grid;gap:14px;margin:26px 0 0;padding:0;list-style:none}
+.item{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:14px 16px;border:1px solid var(--ouro2);outline:1px solid #d9bd7a55;outline-offset:-5px;border-radius:6px;background:#fffdf7}
+.item b{display:block;color:var(--verde);font-weight:600}
+.item small{color:#6b6a5c}
+.btn{display:inline-block;flex:none;background:var(--verde);color:#fff;border-radius:40px;padding:9px 16px;font:700 .85rem 'Cormorant Garamond',serif;letter-spacing:.08em;text-decoration:none}
+.btn.voltar{background:none;color:var(--verde);border:1px solid var(--verde);margin-top:30px;padding:11px 22px}
+a:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
+@media (max-width:360px){.item{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+ <h1>Lista de presentes</h1>
+ <div class="curso">— ISABELLE AMORIM —</div>
+ <div class="fio"></div>
+ <p>Sua presença é o maior presente. Se quiser me presentear, separei algumas sugestões. Toque em <b>Presentear</b> e combine comigo pelo WhatsApp.</p>
+ <ul class="lista" id="lista"></ul>
+ <a class="btn voltar" href="index.html">VOLTAR AO CONVITE</a>
+</main>
+<script>
+// PARA TROCAR DEPOIS: edite os itens abaixo (nome e detalhe)
+const ITENS=[
+ ["Jogo de taças","6 taças de cristal"],
+ ["Air fryer","Capacidade de 4 litros ou mais"],
+ ["Jogo de cama","Casal, algodão, tons neutros"],
+ ["Cafeteira elétrica","Com jarra de vidro"],
+ ["Jogo de panelas","Antiaderente, 5 peças"],
+ ["Kit de toalhas","Banho e rosto, tons claros"],
+ ["Luminária de mesa","Luz quente"],
+ ["Conjunto de talheres","Inox, 24 peças"]
+];
+const WHATS="5581983213898";
+const ul=document.getElementById("lista");
+for(const [nome,det] of ITENS){
+  const li=document.createElement("li"); li.className="item";
+  const t=document.createElement("span"), b=document.createElement("b"), s=document.createElement("small");
+  b.textContent=nome; s.textContent=det; t.append(b,s);
+  const a=document.createElement("a"); a.className="btn"; a.target="_blank"; a.rel="noopener"; a.textContent="PRESENTEAR";
+  a.href="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Olá, Isabelle! Quero te presentear com: "+nome+". Meu nome: ");
+  li.append(t,a); ul.append(li);
+}
+</script>
+</body>
+</html>

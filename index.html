@@ -3,26 +3,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-<title>Convite de Isabelle Amorim</title>
+<title>Jantar de Isabelle Amorim</title>
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <meta name="claude:search" content="Convite digital de formatura em Biomedicina, em verde e dourado. Abre num envelope e mostra contagem regressiva, local, calendário e confirmação de presença pelo WhatsApp.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Cormorant+Garamond:wght@500&family=Lora:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap">
 <style>
 /* coluna única de celular; visual fixo verde, creme e dourado */
 :root{--verde:#12432b;--verde2:#0a2d1c;--ouro:#b38f4a;--ouro2:#d9bd7a;--creme:#faf7ef;--texto:#2c332e;--foto:#c9ccd9;color-scheme:only light}
-body{background:var(--verde2);color:var(--texto);font-family:Lora,Georgia,serif;line-height:1.6;text-align:center}
+body{background:var(--verde2);color:var(--texto);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.12rem;font-weight:500;font-variant-numeric:lining-nums;line-height:1.55;text-align:center}
 main{max-width:430px;margin:0 auto;background:var(--creme);overflow:hidden;border-inline:4px solid var(--verde)}
 section{padding:36px 24px}
-h1,h2,.cursiva{font-family:'Dancing Script',cursive;font-weight:600;margin:0;line-height:1.25}
-h1{font-size:2.5rem;color:var(--verde)}
-h2{font-size:2.2rem;color:var(--ouro)}
+h1,h2,.cursiva{font-family:'Great Vibes',cursive;font-weight:400;margin:0;line-height:1.25}
+h1{font-size:3rem;color:var(--verde)}
+h2{font-size:2.6rem;color:var(--ouro)}
 .mono{font:500 5.6rem/1.15 'Cormorant Garamond',Georgia,serif;color:var(--ouro)}
 .mono i{font-style:normal;position:relative}
 .mono i+i{margin-left:-.12em;top:.16em}
 .ouro{color:#8a6c30}
 .curso{letter-spacing:.35em;font-size:.85rem;color:var(--verde)}
-.btn{display:inline-block;background:var(--verde);color:#fff;border:0;border-radius:40px;padding:12px 22px;font:600 .78rem Lora,serif;letter-spacing:.06em;text-decoration:none;cursor:pointer}
+.btn{display:inline-block;background:var(--verde);color:#fff;border:0;border-radius:40px;padding:12px 22px;font:700 .9rem 'Cormorant Garamond',serif;letter-spacing:.08em;text-decoration:none;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
 #capa{position:fixed;inset:0;z-index:20;border:0;width:100%;padding:0;cursor:pointer;background:var(--verde2);display:flex;justify-content:center;transition:opacity .8s}
 .palco{display:block;position:relative;width:min(100%,56vh);height:100%;overflow:hidden;container-type:size;perspective:1100px}
@@ -57,6 +57,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 @keyframes luz{25%{opacity:1}100%{opacity:.8;transform:rotate(40deg) scale(2)}}
 @keyframes carta{0%{opacity:0;transform:translateY(12%) scale(.7)}35%{opacity:1;transform:translateY(-12%) scale(1)}55%{opacity:1;transform:translateY(-12%) scale(1.05)}100%{opacity:1;transform:translateY(-6%) scale(9);color:transparent}}
 .foto{aspect-ratio:3/4;background:var(--foto) center top/cover;display:flex;align-items:center;justify-content:center;color:#4a5068;font-size:.85rem;clip-path:polygon(0 5%,9% 2%,18% 4%,29% 0,40% 3%,52% 1%,63% 4%,76% 0,88% 3%,100% 1%,100% 96%,91% 99%,80% 97%,68% 100%,55% 96%,43% 99%,30% 97%,18% 100%,8% 96%,0 98%)}
+#foto1{background-size:110%;background-position:85% 22%;background-repeat:no-repeat}
+#foto2{background-size:108%;background-position:100% 30%;background-repeat:no-repeat}
 .cont{display:flex;justify-content:center;gap:14px;font-variant-numeric:tabular-nums}
 .cont b{display:block;font-size:2rem;font-weight:500;color:var(--ouro)}
 .cont small{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em}
@@ -121,6 +123,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 <div class="foto" id="foto3" role="img" aria-label="Isabelle de perfil com o capelo">Terceira foto</div>
 
 <section>
+ <h2>Lista de presentes</h2>
+ <p>Se quiser me presentear, preparei uma lista com sugestões.</p>
+ <a class="btn" href="presentes.html">VER LISTA DE PRESENTES</a>
+</section>
+
+<section>
  <h2>Confirmar presença</h2>
  <p>Confirme pelo WhatsApp.</p>
  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5581983213898?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20jantar%20de%20formatura%20da%20Isabelle%20no%20dia%2022%2F01.%20Meu%20nome%3A%20">CONFIRMAR PRESENÇA</a>
@@ -133,13 +141,38 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 <script>
 // PARA TROCAR DEPOIS: coloque os nomes dos arquivos aqui
 const FOTOS = ["foto1.jpg", "foto2.jpg", "foto3.jpg"];
-const MUSICA = "";
+const MUSICA = "musica.mp3";
 
 FOTOS.forEach((f,i)=>{ if(f){const el=document.getElementById("foto"+(i+1)); el.style.backgroundImage=`url("${f}")`; el.textContent="";} });
 const audio=document.getElementById("audio"), som=document.getElementById("som");
-if(MUSICA) audio.src=MUSICA;
-const tocar=()=>audio.play().then(()=>som.textContent="❚❚ Pausar").catch(()=>{});
-som.onclick=()=>{ if(!MUSICA){som.textContent="Música em breve";return;} if(audio.paused) tocar(); else {audio.pause();som.textContent="♪ Música";} };
+// Web Audio repete sem pausa; se falhar, usa o <audio> comum
+let ctx=null, buf=null, fonte=null, ganho=null, tocando=false;
+async function carregar(){
+  if(buf||!MUSICA) return;
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  buf=await ctx.decodeAudioData(await (await fetch(MUSICA)).arrayBuffer());
+}
+async function tocar(){
+  if(!MUSICA) return;
+  try{
+    await carregar();
+    if(ctx.state==="suspended") await ctx.resume();
+    if(!fonte){
+      ganho=ctx.createGain(); ganho.gain.setValueAtTime(0,ctx.currentTime); ganho.gain.linearRampToValueAtTime(.85,ctx.currentTime+2);
+      fonte=ctx.createBufferSource(); fonte.buffer=buf; fonte.loop=true; fonte.connect(ganho).connect(ctx.destination); fonte.start();
+    } else { ganho.gain.cancelScheduledValues(ctx.currentTime); ganho.gain.setValueAtTime(ganho.gain.value,ctx.currentTime); ganho.gain.linearRampToValueAtTime(.85,ctx.currentTime+.6); }
+    tocando=true; som.textContent="❚❚ Pausar";
+  }catch(e){
+    audio.src=MUSICA; audio.loop=true; audio.volume=.85;
+    try{ await audio.play(); tocando=true; som.textContent="❚❚ Pausar"; }catch(_){}
+  }
+}
+function pausar(){
+  if(ctx&&fonte){ ganho.gain.cancelScheduledValues(ctx.currentTime); ganho.gain.setValueAtTime(ganho.gain.value,ctx.currentTime); ganho.gain.linearRampToValueAtTime(0,ctx.currentTime+.4); setTimeout(()=>ctx.suspend(),450); }
+  else audio.pause();
+  tocando=false; som.textContent="♪ Música";
+}
+som.onclick=()=>{ if(!MUSICA){som.textContent="Música em breve";return;} tocando?pausar():tocar(); };
 const capa=document.getElementById("capa");
 capa.onclick=()=>{
   if(capa.classList.contains("abrir")) return;
