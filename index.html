@@ -7,20 +7,25 @@
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <meta name="claude:search" content="Convite digital de formatura em Biomedicina, em verde e dourado. Abre num envelope e mostra contagem regressiva, local, calendário e confirmação de presença pelo WhatsApp.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap">
 <style>
 /* coluna única de celular; visual fixo verde, creme e dourado */
-:root{--verde:#12432b;--verde2:#0a2d1c;--ouro:#b38f4a;--ouro2:#d9bd7a;--creme:#faf7ef;--texto:#2c332e;--foto:#c9ccd9;color-scheme:only light}
+:root{--verde:#12432b;--verde2:#0a2d1c;--ouro:#d4a21c;--ouro2:#f4d160;--creme:#faf7ef;--texto:#0f3d27;--foto:#c9ccd9;color-scheme:only light}
 body{background:var(--verde2);color:var(--texto);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.12rem;font-weight:500;font-variant-numeric:lining-nums;line-height:1.55;text-align:center}
 main{max-width:430px;margin:0 auto;background:var(--creme);overflow:hidden;border-inline:4px solid var(--verde)}
 section{padding:36px 24px}
+.agr{padding-inline:30px}
+.agr p{text-align:center;text-wrap:pretty;hyphens:manual}
 h1,h2,.cursiva{font-family:'Great Vibes',cursive;font-weight:400;margin:0;line-height:1.25}
 h1{font-size:3rem;color:var(--verde)}
 h2{font-size:2.6rem;color:var(--ouro)}
-.mono{font:500 5.6rem/1.15 'Cormorant Garamond',Georgia,serif;color:var(--ouro)}
+.mono{font:700 4.2rem/1.3 'Cinzel Decorative','Cormorant Garamond',Georgia,serif;letter-spacing:.06em;padding-left:.06em;color:var(--ouro)}
 .mono i{font-style:normal;position:relative}
-.mono i+i{margin-left:-.12em;top:.16em}
-.ouro{color:#8a6c30}
+.ouro{color:#a57600}
+.brilho,h2,.mono,.cont b{background:linear-gradient(100deg,#a56f05 0%,#e6b520 34%,#b57c0b 58%,#f0c030 82%,#a56f05 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+.verso{font-size:clamp(.8rem,3.7vw,1rem);text-wrap:balance;margin:16px -12px 12px}
+.verso .ref{display:block;margin-top:4px;font-size:1.05em;letter-spacing:.04em}
 .curso{letter-spacing:.35em;font-size:.85rem;color:var(--verde)}
 .btn{display:inline-block;background:var(--verde);color:#fff;border:0;border-radius:40px;padding:12px 22px;font:700 .9rem 'Cormorant Garamond',serif;letter-spacing:.08em;text-decoration:none;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
@@ -31,7 +36,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 .fundo,.luz,.aba{inset:0}
 .fundo{background:radial-gradient(circle at 50% 52%,#fffdf2 0,#ffe29a 9%,#b38f4a 22%,#3a2c10 42%,#06180f 70%)}
 .luz{background:repeating-conic-gradient(from 0deg at 50% 52%,#ffeeb8aa 0 4deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(circle at 50% 52%,#000 0,transparent 48%);mask:radial-gradient(circle at 50% 52%,#000 0,transparent 48%);opacity:0;transform-origin:50% 52%}
-.carta{left:25%;top:40%;width:50%;height:26%;background:var(--creme);border:2px solid var(--ouro);outline:1px solid var(--ouro2);outline-offset:-8px;border-radius:6px;box-shadow:0 0 50px #ffe29a;opacity:0;font:500 13cqw/1 'Cormorant Garamond',Georgia,serif;color:var(--ouro);display:flex;align-items:center;justify-content:center;z-index:1}
+.carta{left:25%;top:40%;width:50%;height:26%;background:var(--creme);border:2px solid var(--ouro);outline:1px solid var(--ouro2);outline-offset:-8px;border-radius:6px;box-shadow:0 0 50px #ffe29a;opacity:0;font:700 11cqw/1 'Cinzel Decorative',Georgia,serif;color:var(--ouro);display:flex;align-items:center;justify-content:center;z-index:1}
 .aba{background:url("capa_fundo.jpg") center/100% 100%;backface-visibility:hidden}
 .a-esq{clip-path:polygon(0 0,50% 57.3%,0 100%);transform-origin:left center}
 .a-dir{clip-path:polygon(100% 0,100% 100%,50% 57.3%);transform-origin:right center}
@@ -48,6 +53,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 .abrir .a-base{animation:base 1.2s .8s cubic-bezier(.5,0,.3,1) forwards}
 .abrir .luz{animation:luz 2.6s .4s ease-out forwards}
 .abrir .carta{animation:carta 2.2s 1s cubic-bezier(.6,0,.35,1) forwards}
+#capa.tiles{background:transparent}
+.tiles .aba,.tiles .fundo,.tiles .luz,.tiles .carta{display:none}
 #capa.entrar{opacity:0;pointer-events:none}
 @keyframes solta{30%{transform:translateY(-3%) rotate(-5deg)}100%{transform:translateY(70%) rotate(14deg);opacity:0}}
 @keyframes topo{to{transform:rotateX(125deg);opacity:0}}
@@ -57,8 +64,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 @keyframes luz{25%{opacity:1}100%{opacity:.8;transform:rotate(40deg) scale(2)}}
 @keyframes carta{0%{opacity:0;transform:translateY(12%) scale(.7)}35%{opacity:1;transform:translateY(-12%) scale(1)}55%{opacity:1;transform:translateY(-12%) scale(1.05)}100%{opacity:1;transform:translateY(-6%) scale(9);color:transparent}}
 .foto{aspect-ratio:3/4;background:var(--foto) center top/cover;display:flex;align-items:center;justify-content:center;color:#4a5068;font-size:.85rem;clip-path:polygon(0 5%,9% 2%,18% 4%,29% 0,40% 3%,52% 1%,63% 4%,76% 0,88% 3%,100% 1%,100% 96%,91% 99%,80% 97%,68% 100%,55% 96%,43% 99%,30% 97%,18% 100%,8% 96%,0 98%)}
+#foto3{background-size:100%;background-position:50% 100%;background-repeat:no-repeat}
 #foto1{background-size:110%;background-position:85% 22%;background-repeat:no-repeat}
-#foto2{background-size:108%;background-position:100% 30%;background-repeat:no-repeat}
+#foto2{background-size:108%;background-position:50% 72%;background-repeat:no-repeat}
 .cont{display:flex;justify-content:center;gap:14px;font-variant-numeric:tabular-nums}
 .cont b{display:block;font-size:2rem;font-weight:500;color:var(--ouro)}
 .cont small{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em}
@@ -83,7 +91,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 <main>
 <section>
  <div class="mono" role="img" aria-label="IA"><i>I</i><i>A</i></div>
- <p class="ouro">“Em todas as circunstâncias, dai graças, porque esta é a vosso respeito a vontade de Deus em Cristo Jesus.”<br>1 Tessalonicenses 5:18</p>
+ <p class="ouro verso">“Em todas as circunstâncias, dai graças, porque esta é a vosso respeito a vontade de Deus em Cristo Jesus.”<span class="ref">1 Tessalonicenses 5:18</span></p>
  <h1>Isabelle Amorim</h1>
  <div class="curso">— BIOMEDICINA —</div>
 </section>
@@ -110,13 +118,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 </section>
 <div class="foto" id="foto2" role="img" aria-label="Isabelle de jaleco de biomedicina, braços cruzados">Segunda foto</div>
 
-<section>
+<section class="agr">
  <h2>Agradecimento</h2>
- <p>Chegar até aqui é a realização de um sonho construído com dedicação, desafios e, acima de tudo, muita fé. Uma caminhada de aprendizados que me ensinou a perseverar e a confiar nos planos de Deus, pois a Sua vontade é boa, perfeita e agradável.</p>
- <p>A Deus, toda honra, glória e gratidão, por guiar meus passos, sustentar-me nos momentos difíceis e renovar minhas forças ao longo dessa jornada. Sob o manto de Nossa Senhora, minha Mãe do Céu, encontrei conforto e proteção. A Ela, minha devoção e gratidão por sua constante intercessão e por sempre me conduzir ao seu Filho.</p>
- <p>Agradeço à minha família, especialmente à minha mãe e à minha tia, meu amor e reconhecimento por serem meu alicerce. Obrigada por todo cuidado, incentivo, pelas orações e por nunca deixarem de acreditar em mim, nem permitirem que eu desistisse dos meus sonhos e daquilo em que acredito. Esta conquista também é de vocês!</p>
- <p>Aos meus amigos e a todos que fizeram parte dessa caminhada, meu carinho e agradecimento por cada palavra de incentivo e gesto de apoio que tornou essa trajetória mais leve e especial.</p>
- <p>Por tudo isso, quero celebrar essa conquista ao lado de pessoas tão importantes, que fizeram parte da minha história e contribuíram para que esse sonho se tornasse realidade. Sua presença tornará esse momento ainda mais especial!</p>
+ <p>Chegar até aqui é a realização de um sonho construído com dedicação, desafios e, acima de tudo, muita fé. Uma caminhada de aprendizados que me ensinou a perseverar e a confiar nos planos de Deus, pois a Sua vontade é boa, perfeita&nbsp;e&nbsp;agradável.</p>
+ <p>A Deus, toda honra, glória e gratidão, por guiar meus passos, sustentar-me nos momentos difíceis e renovar minhas forças ao longo dessa jornada. Sob o manto de Nossa Senhora, minha Mãe do Céu, encontrei conforto e proteção. A Ela, minha devoção e gratidão por sua constante intercessão e por sempre me conduzir ao&nbsp;seu&nbsp;Filho.</p>
+ <p>Agradeço à minha família, especialmente à minha mãe e à minha tia, meu amor e reconhecimento por serem meu alicerce. Obrigada por todo cuidado, incentivo, pelas orações e por nunca deixarem de acreditar em mim, nem permitirem que eu desistisse dos meus sonhos e daquilo em que acredito. Esta conquista também é&nbsp;de&nbsp;vocês!</p>
+ <p>Aos meus amigos e a todos que fizeram parte dessa caminhada, meu carinho e agradecimento por cada palavra de incentivo e gesto de apoio que tornou essa trajetória mais leve&nbsp;e&nbsp;especial.</p>
+ <p>Por tudo isso, quero celebrar essa conquista ao lado de pessoas tão importantes, que fizeram parte da minha história e contribuíram para que esse sonho se tornasse realidade. Sua presença tornará esse momento ainda&nbsp;mais&nbsp;especial!</p>
  <p>Com carinho,</p>
  <h1>Isabelle Amorim</h1>
 </section>
@@ -179,10 +187,25 @@ capa.onclick=()=>{
   if(MUSICA) tocar();
   const calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
   capa.classList.add("abrir");
-  if(!calmo) faiscas();
-  setTimeout(()=>capa.classList.add("entrar"),calmo?0:2900);
-  setTimeout(()=>capa.hidden=true,calmo?50:3750);
+  if(!calmo){ telhas(); faiscas(); }
+  setTimeout(()=>capa.classList.add("entrar"),calmo?0:2300);
+  setTimeout(()=>capa.hidden=true,calmo?50:3100);
 };
+// a capa se desfaz em pedaços que sobem, a partir do selo
+function telhas(){
+  const cena=capa.querySelector(".cena"), C=9, R=19, ts=[], rnd=(a,b)=>a+Math.random()*(b-a);
+  const g=document.createElement("span");
+  g.style.cssText="position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:repeat("+C+",1fr);grid-template-rows:repeat("+R+",1fr)";
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+    const t=document.createElement("i");
+    t.style.cssText="display:block;margin:-.4px;background:url(capa_fundo.jpg) "+(c/(C-1)*100)+"% "+(r/(R-1)*100)+"%/"+(C*100)+"% "+(R*100)+"%";
+    t._d=Math.hypot(((c+.5)/C-.5)*900,((r+.5)/R-.57)*1940); ts.push(t); g.append(t);
+  }
+  cena.append(g); capa.classList.add("tiles");
+  const mx=Math.max(...ts.map(t=>t._d));
+  ts.forEach(t=>t.animate([{transform:"none",opacity:1},{transform:"translate("+rnd(-16,16)+"cqw,"+rnd(-30,-8)+"cqw) rotate("+rnd(-100,100)+"deg) scale(.3)",opacity:0}],
+    {duration:950,delay:250+t._d/mx*950,easing:"cubic-bezier(.3,0,.8,.6)",fill:"forwards"}));
+}
 // brilhos que vêm na direção de quem abre, dando a sensação de entrar
 function faiscas(){
   const c=document.getElementById("faiscas"), x=c.getContext("2d"), w=c.clientWidth, h=c.clientHeight, r=Math.min(devicePixelRatio||1,2);

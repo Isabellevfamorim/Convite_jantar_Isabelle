@@ -8,14 +8,14 @@
 <meta name="claude:search" content="Lista de presentes do jantar de formatura de Isabelle Amorim, em verde e dourado. Cada item tem um botão que abre o WhatsApp para combinar o presente.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&display=swap">
 <style>
-:root{--verde:#12432b;--verde2:#0a2d1c;--ouro:#b38f4a;--ouro2:#d9bd7a;--creme:#faf7ef;--texto:#2c332e;color-scheme:only light}
+:root{--verde:#12432b;--verde2:#0a2d1c;--ouro:#d4a21c;--ouro2:#f4d160;--creme:#faf7ef;--texto:#0f3d27;color-scheme:only light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--verde2);color:var(--texto);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.12rem;font-weight:500;line-height:1.55;text-align:center}
 main{max-width:430px;margin:0 auto;min-height:100vh;background:var(--creme);border-inline:4px solid var(--verde);padding:40px 24px 48px}
 h1,h2{font-family:'Great Vibes',cursive;font-weight:400;margin:0;line-height:1.25}
-h1{font-size:3rem;color:var(--ouro)}
+h1{font-size:3rem;color:var(--ouro);background:linear-gradient(100deg,#a56f05 0%,#e6b520 34%,#b57c0b 58%,#f0c030 82%,#a56f05 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .curso{letter-spacing:.35em;font-size:.8rem;color:var(--verde);margin-top:4px}
-.ouro{color:#8a6c30}
+.ouro{color:#a57600}
 .fio{width:64px;height:1px;background:var(--ouro);margin:22px auto}
 .lista{display:grid;gap:14px;margin:26px 0 0;padding:0;list-style:none}
 .item{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:14px 16px;border:1px solid var(--ouro2);outline:1px solid #d9bd7a55;outline-offset:-5px;border-radius:6px;background:#fffdf7}
@@ -23,7 +23,11 @@ h1{font-size:3rem;color:var(--ouro)}
 .item small{color:#6b6a5c}
 .btn{display:inline-block;flex:none;background:var(--verde);color:#fff;border-radius:40px;padding:9px 16px;font:700 .85rem 'Cormorant Garamond',serif;letter-spacing:.08em;text-decoration:none}
 .btn.voltar{background:none;color:var(--verde);border:1px solid var(--verde);margin-top:30px;padding:11px 22px}
-a:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
+.item span{min-width:0}
+.chave{display:block;margin-top:8px;font:700 1rem 'Cormorant Garamond',serif;color:var(--verde);word-break:break-all;user-select:all}
+button.btn{border:0;cursor:pointer}
+.pix{flex-wrap:wrap}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
 @media (max-width:360px){.item{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
@@ -32,32 +36,41 @@ a:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
  <h1>Lista de presentes</h1>
  <div class="curso">— ISABELLE AMORIM —</div>
  <div class="fio"></div>
- <p>Sua presença é o maior presente. Se quiser me presentear, separei algumas sugestões. Toque em <b>Presentear</b> e combine comigo pelo WhatsApp.</p>
- <ul class="lista" id="lista"></ul>
+ <p>Sua presença é o maior presente. Se quiser me presentear, escolha uma das opções abaixo.</p>
+ <ul class="lista" id="lista">
+  <li class="item pix">
+   <span><b>Pix</b><small>Isabelle Victória Ferreira de Amorim<br>Nubank</small><code id="chave" class="chave">isabellevictoria8@gmail.com</code></span>
+   <button class="btn" id="copiar" type="button">COPIAR CHAVE</button>
+  </li>
+ </ul>
  <a class="btn voltar" href="index.html">VOLTAR AO CONVITE</a>
 </main>
 <script>
 // PARA TROCAR DEPOIS: edite os itens abaixo (nome e detalhe)
 const ITENS=[
- ["Jogo de taças","6 taças de cristal"],
- ["Air fryer","Capacidade de 4 litros ou mais"],
- ["Jogo de cama","Casal, algodão, tons neutros"],
- ["Cafeteira elétrica","Com jarra de vidro"],
- ["Jogo de panelas","Antiaderente, 5 peças"],
- ["Kit de toalhas","Banho e rosto, tons claros"],
- ["Luminária de mesa","Luz quente"],
- ["Conjunto de talheres","Inox, 24 peças"]
+ ["Perfumaria",""],
+ ["Calçados","Numeração 37 ou 38"],
+ ["Maquiagem e skincare",""],
+ ["Blusa","Tamanho P"],
+ ["Shorts e calças","Tamanho 38"]
 ];
 const WHATS="5581983213898";
 const ul=document.getElementById("lista");
 for(const [nome,det] of ITENS){
   const li=document.createElement("li"); li.className="item";
   const t=document.createElement("span"), b=document.createElement("b"), s=document.createElement("small");
-  b.textContent=nome; s.textContent=det; t.append(b,s);
+  b.textContent=nome; t.append(b); if(det){s.textContent=det; t.append(s);}
   const a=document.createElement("a"); a.className="btn"; a.target="_blank"; a.rel="noopener"; a.textContent="PRESENTEAR";
   a.href="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Olá, Isabelle! Quero te presentear com: "+nome+". Meu nome: ");
   li.append(t,a); ul.append(li);
 }
+const bt=document.getElementById("copiar"), chave=document.getElementById("chave");
+bt.onclick=async()=>{
+  const sel=()=>{const r=document.createRange(); r.selectNodeContents(chave); const g=getSelection(); g.removeAllRanges(); g.addRange(r);};
+  try{ await navigator.clipboard.writeText(chave.textContent); bt.textContent="CHAVE COPIADA"; }
+  catch(e){ sel(); bt.textContent="SELECIONADA, COPIE"; }
+  setTimeout(()=>bt.textContent="COPIAR CHAVE",2500);
+};
 </script>
 </body>
 </html>
