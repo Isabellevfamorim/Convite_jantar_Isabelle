@@ -2,7 +2,33 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}#pres,#pres *{box-sizing:border-box}
+#pres{background:var(--verde2);color:var(--texto);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.12rem;font-weight:500;line-height:1.55;text-align:center}
+#pres main{margin-block:0;max-width:430px;margin:0 auto;min-height:100vh;background:var(--creme);border-inline:4px solid var(--verde);padding:40px 24px 48px}
+#pres h1,#pres h2{font-family:'Great Vibes',cursive;font-weight:400;margin:0;line-height:1.25}
+#pres h1{font-size:3rem;color:var(--ouro);background:linear-gradient(100deg,#a56f05 0%,#e6b520 34%,#b57c0b 58%,#f0c030 82%,#a56f05 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#pres .curso{letter-spacing:.35em;font-size:.8rem;color:var(--verde);margin-top:4px}
+#pres .ouro{color:#a57600}
+#pres .fio{width:64px;height:1px;background:var(--ouro);margin:22px auto}
+#pres .lista{display:grid;gap:14px;margin:26px 0 0;padding:0;list-style:none}
+#pres .item{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:14px 16px;border:1px solid var(--ouro2);outline:1px solid #d9bd7a55;outline-offset:-5px;border-radius:6px;background:#fffdf7}
+#pres .item b{display:block;color:var(--verde);font-weight:600}
+#pres .item small{color:#6b6a5c}
+#pres .btn{display:inline-block;flex:none;background:var(--verde);color:#fff;border-radius:40px;padding:9px 16px;font:700 .85rem 'Cormorant Garamond',serif;letter-spacing:.08em;text-decoration:none}
+#pres .btn.voltar{background:none;color:var(--verde);border:1px solid var(--verde);margin-top:30px;padding:11px 22px}
+#pres .item span{min-width:0}
+#pres .chave{display:block;margin-top:8px;font:700 1rem 'Cormorant Garamond',serif;color:var(--verde);word-break:break-all;user-select:all}
+#pres button.btn{border:0;cursor:pointer}
+#pres .pix{flex-wrap:wrap}
+#pres a:focus-visible,#pres button:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
+@media (max-width:360px){#pres .item{flex-direction:column;align-items:flex-start}}
+#pres{position:fixed;inset:0;z-index:15;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pres main{min-height:100%}
+#pres h1{margin:0;font-size:3rem}
+#pres .curso{margin-top:4px;text-transform:none}
+#pres .btn.voltar{display:inline-block}
+#som{z-index:30}
+</style>
 <title>Jantar de Isabelle Amorim</title>
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
@@ -36,7 +62,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 .fundo,.luz,.aba{inset:0}
 .fundo{background:radial-gradient(circle at 50% 52%,#fffdf2 0,#ffe29a 9%,#b38f4a 22%,#3a2c10 42%,#06180f 70%)}
 .luz{background:repeating-conic-gradient(from 0deg at 50% 52%,#ffeeb8aa 0 4deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(circle at 50% 52%,#000 0,transparent 48%);mask:radial-gradient(circle at 50% 52%,#000 0,transparent 48%);opacity:0;transform-origin:50% 52%}
-.carta{left:25%;top:40%;width:50%;height:26%;background:var(--creme);border:2px solid var(--ouro);outline:1px solid var(--ouro2);outline-offset:-8px;border-radius:6px;box-shadow:0 0 50px #ffe29a;opacity:0;font:700 11cqw/1 'Cinzel Decorative',Georgia,serif;color:var(--ouro);display:flex;align-items:center;justify-content:center;z-index:1}
+.carta{left:25%;top:39%;width:50%;height:26%;opacity:0;z-index:1;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 14px #ffe29a) drop-shadow(0 0 40px #f4d16099)}
+.carta svg{display:block}
 .aba{background:url("capa_fundo.jpg") center/100% 100%;backface-visibility:hidden}
 .a-esq{clip-path:polygon(0 0,50% 57.3%,0 100%);transform-origin:left center}
 .a-dir{clip-path:polygon(100% 0,100% 100%,50% 57.3%);transform-origin:right center}
@@ -52,9 +79,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 .abrir .a-dir{animation:dir 1.2s .7s cubic-bezier(.5,0,.3,1) forwards}
 .abrir .a-base{animation:base 1.2s .8s cubic-bezier(.5,0,.3,1) forwards}
 .abrir .luz{animation:luz 2.6s .4s ease-out forwards}
-.abrir .carta{animation:carta 2.2s 1s cubic-bezier(.6,0,.35,1) forwards}
+.abrir .carta{animation:carta 1.7s .5s cubic-bezier(.5,0,.3,1) forwards}
 #capa.tiles{background:transparent}
-.tiles .aba,.tiles .fundo,.tiles .luz,.tiles .carta{display:none}
+.tiles .carta{display:none}
+.tiles .aba,.tiles .fundo,.tiles .luz{display:none}
 #capa.entrar{opacity:0;pointer-events:none}
 @keyframes solta{30%{transform:translateY(-3%) rotate(-5deg)}100%{transform:translateY(70%) rotate(14deg);opacity:0}}
 @keyframes topo{to{transform:rotateX(125deg);opacity:0}}
@@ -62,7 +90,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 @keyframes dir{to{transform:rotateY(110deg);opacity:0}}
 @keyframes base{to{transform:rotateX(-110deg);opacity:0}}
 @keyframes luz{25%{opacity:1}100%{opacity:.8;transform:rotate(40deg) scale(2)}}
-@keyframes carta{0%{opacity:0;transform:translateY(12%) scale(.7)}35%{opacity:1;transform:translateY(-12%) scale(1)}55%{opacity:1;transform:translateY(-12%) scale(1.05)}100%{opacity:1;transform:translateY(-6%) scale(9);color:transparent}}
+@keyframes carta{0%{opacity:0;transform:translateY(14%) scale(.55) rotate(-8deg)}30%{opacity:1;transform:translateY(-6%) scale(1) rotate(0)}65%{opacity:1;transform:translateY(-8%) scale(1.1)}100%{opacity:0;transform:translateY(-6%) scale(4)}}
 .foto{aspect-ratio:3/4;background:var(--foto) center top/cover;display:flex;align-items:center;justify-content:center;color:#4a5068;font-size:.85rem;clip-path:polygon(0 5%,9% 2%,18% 4%,29% 0,40% 3%,52% 1%,63% 4%,76% 0,88% 3%,100% 1%,100% 96%,91% 99%,80% 97%,68% 100%,55% 96%,43% 99%,30% 97%,18% 100%,8% 96%,0 98%)}
 #foto3{background-size:100%;background-position:50% 100%;background-repeat:no-repeat}
 #foto1{background-size:110%;background-position:85% 22%;background-repeat:no-repeat}
@@ -83,7 +111,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 </style>
 
 <button id="capa" aria-label="IA. Clique para abrir o convite"><span class="palco"><span class="cena" aria-hidden="true">
-<span class="fundo"></span><span class="luz"></span><span class="carta">IA</span>
+<span class="fundo"></span><span class="luz"></span><span class="carta"><svg viewBox="0 0 200 150" width="100%" aria-hidden="true"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".45" stop-color="#e6b520"/><stop offset="1" stop-color="#9a6706"/></linearGradient><linearGradient id="og2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4a21c"/><stop offset="1" stop-color="#7c5004"/></linearGradient></defs><path d="M52 66v34c0 14 22 26 48 26s48-12 48-26V66l-48 22z" fill="url(#og2)"/><path d="M100 18 6 56l94 38 94-38z" fill="url(#og)" stroke="#fff3b8" stroke-width="1.5" stroke-linejoin="round"/><path d="M100 56 6 56" stroke="none"/><circle cx="100" cy="56" r="5" fill="#7c5004"/><path d="M100 56 168 70v44" fill="none" stroke="#f4d160" stroke-width="3" stroke-linecap="round"/><path d="M168 108l-7 24h14z" fill="#f4d160"/><ellipse cx="168" cy="106" rx="5" ry="4" fill="#e6b520"/></svg></span>
 <span class="aba a-esq"></span><span class="aba a-dir"></span><span class="aba a-base"></span><span class="aba a-topo"></span>
 <img class="borla" src="borla.png" alt="">
 </span><canvas id="faiscas" aria-hidden="true"></canvas></span></button>
@@ -143,6 +171,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
  <p><span class="num">(81) 98321-3898</span></p>
 </section>
 </main>
+<div id="pres" hidden aria-label="Lista de presentes">
+<main>
+ <h1>Lista de presentes</h1>
+ <div class="curso">— ISABELLE AMORIM —</div>
+ <div class="fio"></div>
+ <p>Sua presença é o maior presente. Se quiser me presentear, escolha uma das opções abaixo.</p>
+ <ul class="lista" id="plista">
+  <li class="item pix">
+   <span><b>Pix</b><small>Isabelle Victória Ferreira de Amorim<br>Nubank</small><code id="pchave" class="chave">isabellevictoria8@gmail.com</code></span>
+   <button class="btn" id="pcopiar" type="button">COPIAR CHAVE</button>
+  </li>
+ </ul>
+ <button class="btn voltar" id="pvoltar" type="button">VOLTAR AO CONVITE</button>
+</main>
+</div>
 <button class="btn" id="som" aria-live="polite">♪ Música</button>
 <audio id="audio" loop preload="none"></audio>
 
@@ -235,4 +278,36 @@ tick(); setInterval(tick,1000);
 const cal=document.getElementById("cal");
 for(let i=0;i<new Date(2027,0,1).getDay();i++) cal.append(document.createElement("span"));
 for(let d=1;d<=31;d++){const s=document.createElement("span");s.textContent=d;if(d===22)s.className="dia";cal.append(s);}
+
+// lista de presentes dentro da mesma pagina, para a musica nao parar
+const ITENS=[
+ ["Perfumaria",""],
+ ["Calçados","Numeração 37 ou 38"],
+ ["Maquiagem e skincare",""],
+ ["Blusa","Tamanho P"],
+ ["Shorts e calças","Tamanho 38"]
+];
+(function(){
+  const WHATS="5581983213898", ul=document.getElementById("plista"), pres=document.getElementById("pres");
+  for(const [nome,det] of ITENS){
+    const li=document.createElement("li"); li.className="item";
+    const t=document.createElement("span"), b=document.createElement("b"), s=document.createElement("small");
+    b.textContent=nome; t.append(b); if(det){s.textContent=det; t.append(s);}
+    const a=document.createElement("a"); a.className="btn"; a.target="_blank"; a.rel="noopener"; a.textContent="PRESENTEAR";
+    a.href="https://wa.me/"+WHATS+"?text="+encodeURIComponent("Olá, Isabelle! Quero te presentear com: "+nome+". Meu nome: ");
+    li.append(t,a); ul.append(li);
+  }
+  const bt=document.getElementById("pcopiar"), chave=document.getElementById("pchave");
+  bt.onclick=async()=>{
+    const sel=()=>{const r=document.createRange(); r.selectNodeContents(chave); const g=getSelection(); g.removeAllRanges(); g.addRange(r);};
+    try{ await navigator.clipboard.writeText(chave.textContent); bt.textContent="CHAVE COPIADA"; }
+    catch(e){ sel(); bt.textContent="SELECIONADA, COPIE"; }
+    setTimeout(()=>bt.textContent="COPIAR CHAVE",2500);
+  };
+  const mostrar=()=>{ const ab=location.hash==="#presentes"; pres.hidden=!ab; document.documentElement.style.overflow=ab?"hidden":""; if(ab) pres.scrollTop=0; };
+  addEventListener("hashchange",mostrar);
+  document.querySelector('a[href="presentes.html"]').addEventListener("click",e=>{e.preventDefault(); location.hash="presentes";});
+  document.getElementById("pvoltar").onclick=()=>{ history.length>1&&location.hash==="#presentes"?history.back():(location.hash=""); };
+  mostrar();
+})();
 </script>
