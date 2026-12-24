@@ -146,6 +146,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 </section>
 <div class="foto" id="foto2" role="img" aria-label="Isabelle de jaleco de biomedicina, braços cruzados">Segunda foto</div>
 
+
+<section>
+ <h2>Sugestões de presentes</h2>
+ <a class="btn" href="presentes.html">VER SUGESTÕES DE PRESENTES</a>
+</section>
+
+<section>
+ <h2>Confirmar presença</h2>
+ <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5581983213898?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20jantar%20de%20formatura%20da%20Isabelle%20no%20dia%2022%2F01.%20Meu%20nome%3A%20">CLIQUE AQUI</a>
+</section>
 <section class="agr">
  <h2>Agradecimento</h2>
  <p>Chegar até aqui é a realização de um sonho construído com dedicação, desafios e, acima de tudo, muita fé. Uma caminhada de aprendizados que me ensinou a perseverar e a confiar nos planos de Deus, pois a Sua vontade é boa, perfeita&nbsp;e&nbsp;agradável.</p>
@@ -157,26 +167,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
  <h1>Isabelle Amorim</h1>
 </section>
 <div class="foto" id="foto3" role="img" aria-label="Isabelle de perfil com o capelo">Terceira foto</div>
-
-<section>
- <h2>Lista de presentes</h2>
- <p>Se quiser me presentear, preparei uma lista com sugestões.</p>
- <a class="btn" href="presentes.html">VER LISTA DE PRESENTES</a>
-</section>
-
-<section>
- <h2>Confirmar presença</h2>
- <p>Confirme pelo WhatsApp.</p>
- <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5581983213898?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20jantar%20de%20formatura%20da%20Isabelle%20no%20dia%2022%2F01.%20Meu%20nome%3A%20">CONFIRMAR PRESENÇA</a>
- <p><span class="num">(81) 98321-3898</span></p>
-</section>
 </main>
-<div id="pres" hidden aria-label="Lista de presentes">
+<div id="pres" hidden aria-label="Sugestões de presentes">
 <main>
- <h1>Lista de presentes</h1>
+ <h1>Sugestões de presentes</h1>
  <div class="curso">— ISABELLE AMORIM —</div>
  <div class="fio"></div>
- <p>Sua presença é o maior presente. Se quiser me presentear, escolha uma das opções abaixo.</p>
+ <p>Sua presença é o maior presente. Estas são apenas sugestões.</p>
  <ul class="lista" id="plista">
   <li class="item pix">
    <span><b>Pix</b><small>Isabelle Victória Ferreira de Amorim<br>Nubank</small><code id="pchave" class="chave">isabellevictoria8@gmail.com</code></span>
@@ -279,7 +276,7 @@ const cal=document.getElementById("cal");
 for(let i=0;i<new Date(2027,0,1).getDay();i++) cal.append(document.createElement("span"));
 for(let d=1;d<=31;d++){const s=document.createElement("span");s.textContent=d;if(d===22)s.className="dia";cal.append(s);}
 
-// lista de presentes dentro da mesma pagina, para a musica nao parar
+// sugestões de presentes dentro da mesma pagina, para a musica nao parar
 const ITENS=[
  ["Perfumaria",""],
  ["Calçados","Numeração 37 ou 38"],
