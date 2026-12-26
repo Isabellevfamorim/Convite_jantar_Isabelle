@@ -33,6 +33,16 @@
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <meta name="claude:search" content="Convite digital de formatura em Biomedicina, em verde e dourado. Abre num envelope e mostra contagem regressiva, local, calendário e confirmação de presença pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jantar de Formatura | Isabelle Amorim">
+<meta property="og:description" content="22 de janeiro de 2027, às 18h, na Janga Recepções. Toque para abrir o convite.">
+<meta property="og:image" content="https://isabellevfamorim.github.io/Convite_jantar_Isabelle/capa-link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://isabellevfamorim.github.io/Convite_jantar_Isabelle/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://isabellevfamorim.github.io/Convite_jantar_Isabelle/capa-link.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap">
 <style>
 /* coluna única de celular; visual fixo verde, creme e dourado */
@@ -57,7 +67,7 @@ h2{font-size:2.6rem;color:var(--ouro)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
 #capa{position:fixed;inset:0;z-index:20;border:0;width:100%;padding:0;cursor:pointer;background:var(--verde2);display:flex;justify-content:center;transition:opacity .8s}
 .palco{display:block;position:relative;width:min(100%,56vh);height:100%;overflow:hidden;container-type:size;perspective:1100px}
-.cena{display:block;position:absolute;left:50%;top:50%;width:max(100cqw,46.39cqh);aspect-ratio:900/1940;transform:translate(-50%,-50%);transform-style:preserve-3d}
+.cena{display:block;position:absolute;left:50%;top:50%;width:max(100cqw,56.25cqh);aspect-ratio:756/1344;transform:translate(-50%,-50%);transform-style:preserve-3d}
 .cena>*{position:absolute;display:block}
 .fundo,.luz,.aba{inset:0}
 .fundo{background:radial-gradient(circle at 50% 52%,#fffdf2 0,#ffe29a 9%,#b38f4a 22%,#3a2c10 42%,#06180f 70%)}
@@ -83,6 +93,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 #capa.tiles{background:transparent}
 .tiles .carta{display:none}
 .tiles .aba,.tiles .fundo,.tiles .luz{display:none}
+.a-esq,.a-dir,.a-base,.borla{display:none}
+.a-topo{clip-path:none}
 #capa.entrar{opacity:0;pointer-events:none}
 @keyframes solta{30%{transform:translateY(-3%) rotate(-5deg)}100%{transform:translateY(70%) rotate(14deg);opacity:0}}
 @keyframes topo{to{transform:rotateX(125deg);opacity:0}}
@@ -93,7 +105,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro2);outline-offs
 @keyframes carta{0%{opacity:0;transform:translateY(14%) scale(.55) rotate(-8deg)}30%{opacity:1;transform:translateY(-6%) scale(1) rotate(0)}65%{opacity:1;transform:translateY(-8%) scale(1.1)}100%{opacity:0;transform:translateY(-6%) scale(4)}}
 .foto{aspect-ratio:3/4;background:var(--foto) center top/cover;display:flex;align-items:center;justify-content:center;color:#4a5068;font-size:.85rem;clip-path:polygon(0 5%,9% 2%,18% 4%,29% 0,40% 3%,52% 1%,63% 4%,76% 0,88% 3%,100% 1%,100% 96%,91% 99%,80% 97%,68% 100%,55% 96%,43% 99%,30% 97%,18% 100%,8% 96%,0 98%)}
 #foto3{background-size:100%;background-position:50% 100%;background-repeat:no-repeat}
-#foto1{background-size:110%;background-position:85% 22%;background-repeat:no-repeat}
+#foto1{background-size:auto 110%;background-position:32% 22%;background-repeat:no-repeat}
 #foto2{background-size:108%;background-position:50% 72%;background-repeat:no-repeat}
 .cont{display:flex;justify-content:center;gap:14px;font-variant-numeric:tabular-nums}
 .cont b{display:block;font-size:2rem;font-weight:500;color:var(--ouro)}
@@ -233,13 +245,13 @@ capa.onclick=()=>{
 };
 // a capa se desfaz em pedaços que sobem, a partir do selo
 function telhas(){
-  const cena=capa.querySelector(".cena"), C=9, R=19, ts=[], rnd=(a,b)=>a+Math.random()*(b-a);
+  const cena=capa.querySelector(".cena"), C=9, R=16, ts=[], rnd=(a,b)=>a+Math.random()*(b-a);
   const g=document.createElement("span");
   g.style.cssText="position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:repeat("+C+",1fr);grid-template-rows:repeat("+R+",1fr)";
   for(let r=0;r<R;r++)for(let c=0;c<C;c++){
     const t=document.createElement("i");
     t.style.cssText="display:block;margin:-.4px;background:url(capa_fundo.jpg) "+(c/(C-1)*100)+"% "+(r/(R-1)*100)+"%/"+(C*100)+"% "+(R*100)+"%";
-    t._d=Math.hypot(((c+.5)/C-.5)*900,((r+.5)/R-.57)*1940); ts.push(t); g.append(t);
+    t._d=Math.hypot(((c+.5)/C-.5)*756,((r+.5)/R-.5)*1344); ts.push(t); g.append(t);
   }
   cena.append(g); capa.classList.add("tiles");
   const mx=Math.max(...ts.map(t=>t._d));
